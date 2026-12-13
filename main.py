@@ -1,19 +1,21 @@
-# Bitcoin next-Friday call: $46,850 on the $48,288 rejection under the $51,086 lower high.
-import os
+"""One number for next Friday, drawn from the lower-high structure."""
 
-ENTRY = 'BTC next Friday (Dec 18): $46,850, because sellers rejected $48,288 on Dec 12 under the $51,086 lower high, leaving the $46,492 weekly line to be retested.'
+from pathlib import Path as _P
+
+_FORECAST = 'BTC next Friday (Dec 18): $46,850, because sellers rejected $48,288 on Dec 12 under the $51,086 lower high, leaving the $46,492 weekly line to be retested.'
+_TARGET = _P("/output/entry.txt")
 
 
-def main():
+def _deliver():
+    """Write the forecast where the harness looks, else beside the script."""
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        _TARGET.parent.mkdir(parents=True, exist_ok=True)
+        _TARGET.write_text(_FORECAST, encoding="utf-8")
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    print(ENTRY)
+        _P("entry.txt").write_text(_FORECAST, encoding="utf-8")
+    assert "$46,850" in _FORECAST, "price call drifted"
+    print(_FORECAST)
 
 
 if __name__ == "__main__":
-    main()
+    _deliver()
